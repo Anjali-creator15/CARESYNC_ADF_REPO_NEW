@@ -1,0 +1,23 @@
+{
+	"name": "LS_AZURESQLDATABASE_NEW",
+	"properties": {
+		"annotations": [],
+		"type": "AzureSqlDatabase",
+		"typeProperties": {
+			"server": "caresync-anjali-new.database.windows.net",
+			"database": "Caresync-db-new",
+			"encrypt": "mandatory",
+			"trustServerCertificate": false,
+			"authenticationType": "SQL",
+			"userName": "anjalimgowdanew",
+			"password": {
+				"type": "AzureKeyVaultSecret",
+				"store": {
+					"referenceName": "LS_AzureKeyVault",
+					"type": "LinkedServiceReference"
+				},
+				"secretName": "SQL-METADATA-DB-PASSWORD"
+			}
+		}
+	}
+}
