@@ -1,0 +1,36 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "ADF-CARESYNC2-ANJALI"
+		},
+		"AzureDatabricks1_properties_typeProperties_existingClusterId": {
+			"value": "1229-035656-5vs435wb"
+		},
+		"LS_ADLS_NEW_properties_typeProperties_url": {
+			"value": "https://caresyncprojectanjalinew.dfs.core.windows.net/"
+		},
+		"LS_AZURESQLDATABASE_NEW_properties_typeProperties_server": {
+			"value": "caresync-anjali-new.database.windows.net"
+		},
+		"LS_AZURESQLDATABASE_NEW_properties_typeProperties_database": {
+			"value": "Caresync-db-new"
+		},
+		"LS_AZURESQLDATABASE_NEW_properties_typeProperties_userName": {
+			"value": "anjalimgowdanew"
+		},
+		"LS_AzureKeyVault_properties_typeProperties_baseUrl": {
+			"value": "https://CARESYNC-KEYVAULT-NEW.vault.azure.net/"
+		},
+		"LS_PostgreSql_NEW_properties_typeProperties_server": {
+			"value": "ep-patient-credit-braesp9d-pooler.c-6.ap-southeast-1.aws.neon.tech"
+		},
+		"LS_PostgreSql_NEW_properties_typeProperties_database": {
+			"value": "neondb"
+		},
+		"LS_PostgreSql_NEW_properties_typeProperties_username": {
+			"value": "neondb_owner"
+		}
+	}
+}

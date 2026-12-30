@@ -1,0 +1,105 @@
+{
+	"$schema": "http://schema.management.azure.com/schemas/2015-01-01/deploymentTemplate.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"type": "string",
+			"metadata": "Data Factory name",
+			"defaultValue": "ADF-CARESYNC2-ANJALI"
+		},
+		"AzureDatabricks1_properties_typeProperties_existingClusterId": {
+			"type": "string",
+			"defaultValue": "1229-035656-5vs435wb"
+		},
+		"LS_ADLS_NEW_properties_typeProperties_url": {
+			"type": "string",
+			"defaultValue": "https://caresyncprojectanjalinew.dfs.core.windows.net/"
+		},
+		"LS_AZURESQLDATABASE_NEW_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "caresync-anjali-new.database.windows.net"
+		},
+		"LS_AZURESQLDATABASE_NEW_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "Caresync-db-new"
+		},
+		"LS_AZURESQLDATABASE_NEW_properties_typeProperties_userName": {
+			"type": "string",
+			"defaultValue": "anjalimgowdanew"
+		},
+		"LS_AzureKeyVault_properties_typeProperties_baseUrl": {
+			"type": "string",
+			"defaultValue": "https://CARESYNC-KEYVAULT-NEW.vault.azure.net/"
+		},
+		"LS_PostgreSql_NEW_properties_typeProperties_server": {
+			"type": "string",
+			"defaultValue": "ep-patient-credit-braesp9d-pooler.c-6.ap-southeast-1.aws.neon.tech"
+		},
+		"LS_PostgreSql_NEW_properties_typeProperties_database": {
+			"type": "string",
+			"defaultValue": "neondb"
+		},
+		"LS_PostgreSql_NEW_properties_typeProperties_username": {
+			"type": "string",
+			"defaultValue": "neondb_owner"
+		},
+		"containerUri": {
+			"type": "string",
+			"metadata": "URI to storage account containing linked ARM templates"
+		},
+		"containerSasToken": {
+			"type": "string",
+			"metadata": "Sas token to storage account containing linked ARM templates"
+		}
+	},
+	"variables": {
+		"factoryId": "[concat('Microsoft.DataFactory/factories/', parameters('factoryName'))]"
+	},
+	"resources": [
+		{
+			"name": "ADF-CARESYNC2-ANJALI_ArmTemplate_0",
+			"type": "Microsoft.Resources/deployments",
+			"apiVersion": "2024-03-01",
+			"properties": {
+				"mode": "incremental",
+				"templateLink": {
+					"uri": "[concat(parameters('containerUri'), '/ArmTemplate_0.json', parameters('containerSasToken'))]",
+					"contentVersion": "1.0.0.0"
+				},
+				"parameters": {
+					"factoryName": {
+						"value": "[parameters('factoryName')]"
+					},
+					"LS_ADLS_NEW_properties_typeProperties_url": {
+						"value": "[parameters('LS_ADLS_NEW_properties_typeProperties_url')]"
+					},
+					"LS_AzureKeyVault_properties_typeProperties_baseUrl": {
+						"value": "[parameters('LS_AzureKeyVault_properties_typeProperties_baseUrl')]"
+					},
+					"AzureDatabricks1_properties_typeProperties_existingClusterId": {
+						"value": "[parameters('AzureDatabricks1_properties_typeProperties_existingClusterId')]"
+					},
+					"LS_AZURESQLDATABASE_NEW_properties_typeProperties_server": {
+						"value": "[parameters('LS_AZURESQLDATABASE_NEW_properties_typeProperties_server')]"
+					},
+					"LS_AZURESQLDATABASE_NEW_properties_typeProperties_database": {
+						"value": "[parameters('LS_AZURESQLDATABASE_NEW_properties_typeProperties_database')]"
+					},
+					"LS_AZURESQLDATABASE_NEW_properties_typeProperties_userName": {
+						"value": "[parameters('LS_AZURESQLDATABASE_NEW_properties_typeProperties_userName')]"
+					},
+					"LS_PostgreSql_NEW_properties_typeProperties_server": {
+						"value": "[parameters('LS_PostgreSql_NEW_properties_typeProperties_server')]"
+					},
+					"LS_PostgreSql_NEW_properties_typeProperties_database": {
+						"value": "[parameters('LS_PostgreSql_NEW_properties_typeProperties_database')]"
+					},
+					"LS_PostgreSql_NEW_properties_typeProperties_username": {
+						"value": "[parameters('LS_PostgreSql_NEW_properties_typeProperties_username')]"
+					}
+				}
+			},
+			"dependsOn": []
+		}
+	]
+}
