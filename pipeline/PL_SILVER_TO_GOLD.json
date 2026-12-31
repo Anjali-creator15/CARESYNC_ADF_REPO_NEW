@@ -180,63 +180,22 @@
 								],
 								"scriptBlockExecutionTimeout": "02:00:00"
 							}
-						}
-					]
-				}
-			},
-			{
-				"name": "Ingest All Tables_copy1",
-				"type": "ForEach",
-				"state": "Inactive",
-				"onInactiveMarkAs": "Succeeded",
-				"dependsOn": [],
-				"userProperties": [],
-				"typeProperties": {
-					"items": {
-						"value": "@activity('Read Source Table list').output.value",
-						"type": "Expression"
-					},
-					"isSequential": false,
-					"activities": [
-						{
-							"name": "Set variable1",
-							"type": "SetVariable",
-							"dependsOn": [],
-							"policy": {
-								"secureOutput": false,
-								"secureInput": false
-							},
-							"userProperties": [],
-							"typeProperties": {
-								"variableName": "table_id_new",
-								"value": {
-									"value": "@item().table_id",
-									"type": "Expression"
-								}
-							}
 						},
 						{
-							"name": "Set variable1_copy1",
-							"type": "SetVariable",
+							"name": "Update pipeline as failed",
+							"type": "Fail",
 							"dependsOn": [
 								{
-									"activity": "Set variable1",
+									"activity": "SILVER TO GOLD",
 									"dependencyConditions": [
-										"Succeeded"
+										"Failed"
 									]
 								}
 							],
-							"policy": {
-								"secureOutput": false,
-								"secureInput": false
-							},
 							"userProperties": [],
 							"typeProperties": {
-								"variableName": "golden_table_name",
-								"value": {
-									"value": "@item().gold_table_name",
-									"type": "Expression"
-								}
+								"message": "Inner pipeline faile",
+								"errorCode": "500"
 							}
 						}
 					]
