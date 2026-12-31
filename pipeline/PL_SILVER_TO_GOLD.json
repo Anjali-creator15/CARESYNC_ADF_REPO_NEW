@@ -18,7 +18,7 @@
 					"source": {
 						"type": "AzureSqlSource",
 						"sqlReaderQuery": {
-							"value": "SELECT table_id, gold_table_name FROM ctrl.table_config \nWHERE is_active=1\nAND stage = 'SILVER_TO_GOLD'",
+							"value": "SELECT table_id , gold_table_name FROM ctrl.table_config \nWHERE is_active=1\nAND stage = 'SILVER_TO_GOLD'",
 							"type": "Expression"
 						},
 						"queryTimeout": "02:00:00",
@@ -138,24 +138,6 @@
 								"notebookPath": {
 									"value": "/caresync-repo/caresync-adb-new/Gold/NB_@{item().gold_table_name}",
 									"type": "Expression"
-								},
-								"baseParameters": {
-									"table_name": {
-										"value": "@activity('Read table details').output.firstRow.bronze_table_name",
-										"type": "Expression"
-									},
-									"source_system": {
-										"value": "@activity('Read table details').output.firstRow.source_system",
-										"type": "Expression"
-									},
-									"landing_timestamp": {
-										"value": "@variables('start_time')",
-										"type": "Expression"
-									},
-									"source_file_format": {
-										"value": "@coalesce(activity('Read table details').output.firstRow.source_file_format,'')",
-										"type": "Expression"
-									}
 								}
 							},
 							"linkedServiceName": {
@@ -201,6 +183,64 @@
 						}
 					]
 				}
+			},
+			{
+				"name": "Ingest All Tables_copy1",
+				"type": "ForEach",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
+				"dependsOn": [],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@activity('Read Source Table list').output.value",
+						"type": "Expression"
+					},
+					"isSequential": false,
+					"activities": [
+						{
+							"name": "Set variable1",
+							"type": "SetVariable",
+							"dependsOn": [],
+							"policy": {
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"variableName": "table_id_new",
+								"value": {
+									"value": "@item().table_id",
+									"type": "Expression"
+								}
+							}
+						},
+						{
+							"name": "Set variable1_copy1",
+							"type": "SetVariable",
+							"dependsOn": [
+								{
+									"activity": "Set variable1",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"variableName": "golden_table_name",
+								"value": {
+									"value": "@item().gold_table_name",
+									"type": "Expression"
+								}
+							}
+						}
+					]
+				}
 			}
 		],
 		"parameters": {
@@ -211,6 +251,15 @@
 		},
 		"variables": {
 			"test": {
+				"type": "String"
+			},
+			"table_id": {
+				"type": "String"
+			},
+			"table_id_new": {
+				"type": "Integer"
+			},
+			"golden_table_name": {
 				"type": "String"
 			}
 		},
