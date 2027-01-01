@@ -1,0 +1,12 @@
+{
+	"name": "ADF-CARESYNC2-ANJALI",
+	"properties": {
+		"globalParameters": {
+			"email_receipent": {
+				"type": "string",
+				"value": "anjalibhagya123@gmail.com"
+			}
+		}
+	},
+	"location": "centralindia"
+}
